@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
-import { getSupabase, type Rsvp } from "@/lib/supabase";
+import { getPool, type Rsvp } from "@/lib/db";
 
 export const runtime = "nodejs";
 
@@ -80,20 +80,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ error }, { status: 400 });
   }
 
-  const supabase = getSupabase();
+  const pool = getPool();
 
-  if (supabase) {
-    // Persistência real: tabela `rsvps` no Supabase (ver README).
-    const { error: dbError } = await supabase.from("rsvps").insert({
-      nome: rsvp.nome,
-      adultos: rsvp.adultos,
-      criancas: rsvp.criancas,
-      whatsapp: rsvp.whatsapp || null,
-      observacao: rsvp.observacao || null,
-    });
-
-    if (dbError) {
-      console.error("[rsvp] Erro ao salvar no Supabase:", dbError.message);
+  if (pool) {
+    // Persistência real: tabela `rsvps` no Postgres (Neon, ver README).
+    try {
+      await pool.query(
+        `insert into rsvps (nome, adultos, criancas, whatsapp, observacao)
+         values ($1, $2, $3, $4, $5)`,
+        [rsvp.nome, rsvp.adultos, rsvp.criancas, rsvp.whatsapp || null, rsvp.observacao || null]
+      );
+    } catch (dbError) {
+      console.error("[rsvp] Erro ao salvar no Postgres:", dbError);
       return NextResponse.json(
         { error: "Não foi possível salvar sua confirmação. Tente novamente." },
         { status: 500 }

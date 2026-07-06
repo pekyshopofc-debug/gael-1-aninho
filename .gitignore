@@ -34,3 +34,7 @@ next-env.d.ts
 # referências de design (não fazem parte do app)
 /gael-convite-rsvp.html
 /gael-convite-cirurgico-mobile.html
+
+.vercel
+.env*
+supabase/.temp

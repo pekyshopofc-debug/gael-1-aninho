@@ -29,22 +29,30 @@ Abra [http://localhost:3000](http://localhost:3000).
 Sem nenhuma configuração extra, as confirmações são salvas em
 `data/rsvps.json` (modo mock) e registradas no console do servidor.
 
-## 🗄️ Conectando ao Supabase (opcional, recomendado para produção)
+## 🗄️ Banco de dados: Postgres via Neon (Vercel Marketplace)
 
 Na Vercel o sistema de arquivos é efêmero — o modo mock **não persiste**
-confirmações em produção. Para persistir de verdade, conecte o Supabase:
+confirmações em produção. Este projeto já está preparado para usar um banco
+Postgres real, provisionado como integração nativa da própria Vercel (Neon).
 
-### 1. Crie o projeto
+### Já está configurado neste projeto
 
-Acesse [supabase.com](https://supabase.com), crie um projeto gratuito e anote a
-**Project URL** e a **anon public key** (em *Settings → API*).
+O banco `neon-pink-brush` já foi criado e conectado ao projeto `gael-1-aninho`
+na Vercel, com a variável `POSTGRES_URL` injetada automaticamente em
+Production, Preview e Development. Nada a fazer aqui.
 
-### 2. Crie a tabela `rsvps`
+### Para recriar em outro projeto/conta
 
-No **SQL Editor** do Supabase, execute:
+1. Na Vercel, vá em **Storage → Create Database → Neon** (ou rode
+   `vercel install neon` pela CLI) e conecte ao seu projeto.
+2. Isso injeta automaticamente `POSTGRES_URL` (e variáveis relacionadas) nos
+   três ambientes.
+3. Crie a tabela `rsvps` rodando este SQL uma única vez (via
+   `vercel env pull` + um client Postgres qualquer, ou pelo dashboard do Neon
+   em **SQL Editor**):
 
 ```sql
-create table rsvps (
+create table if not exists rsvps (
   id uuid primary key default gen_random_uuid(),
   nome text not null,
   adultos integer not null,
@@ -53,75 +61,62 @@ create table rsvps (
   observacao text,
   created_at timestamp with time zone default now()
 );
-
--- Habilita RLS e permite apenas INSERT anônimo (ninguém lê a lista pelo site)
-alter table rsvps enable row level security;
-
-create policy "Permitir confirmações anônimas"
-  on rsvps for insert
-  to anon
-  with check (true);
 ```
 
-> A leitura das confirmações fica restrita ao painel do Supabase
-> (*Table Editor → rsvps*), onde você acompanha a lista de convidados.
+4. Localmente, rode `vercel env pull .env.local` para baixar `POSTGRES_URL`.
+   A API `/api/rsvp` detecta a variável automaticamente (ver
+   [`lib/db.ts`](lib/db.ts)) e passa a gravar no Postgres em vez do mock.
 
-### 3. Configure as variáveis de ambiente
+### Onde vejo a lista de confirmados?
 
-Copie `.env.example` para `.env.local` e preencha:
+Pelo dashboard do Neon (linkado automaticamente ao projeto na Vercel em
+**Storage → neon-pink-brush**), aba **SQL Editor**, rodando:
 
-```bash
-NEXT_PUBLIC_SUPABASE_URL=https://SEU-PROJETO.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-anon-key
+```sql
+select nome, adultos, criancas, whatsapp, observacao, created_at
+from rsvps
+order by created_at desc;
 ```
-
-Reinicie o `npm run dev`. Pronto — a API `/api/rsvp` passa a gravar no
-Supabase automaticamente (a detecção é feita em [`lib/supabase.ts`](lib/supabase.ts)).
 
 ## ▲ Deploy na Vercel
 
-1. Suba o projeto para um repositório no GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "Convite do Gael"
-   git push
-   ```
-2. Em [vercel.com](https://vercel.com), clique em **Add New → Project** e
-   importe o repositório. A Vercel detecta Next.js automaticamente.
-3. Em **Settings → Environment Variables**, adicione
-   `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-4. **Deploy**. Compartilhe o link no WhatsApp dos convidados 🎉
+Já feito: o projeto está conectado ao repositório GitHub
+`pekyshopofc-debug/gael-1-aninho` e ao projeto Vercel `gael-1-aninho`. Qualquer
+`git push` na branch principal dispara um novo deploy automaticamente.
+
+Para deploy manual pela CLI:
+
+```bash
+vercel --prod
+```
 
 ## 🧱 Estrutura do projeto
 
 ```
 app/
-  layout.tsx          # Metadata, fontes (Alfa Slab One, Great Vibes, Nunito)
-  globals.css         # Tema Tailwind 4 (paleta aviador), texturas, animações
-  page.tsx            # Landing page única
-  api/rsvp/route.ts   # POST /api/rsvp — validação + Supabase ou mock em arquivo
+  layout.tsx          # Metadata, fontes (Rye, Pacifico, Nunito)
+  globals.css         # Tema Tailwind 4 (paleta aviador), cartão do pôster, bilhetes
+  page.tsx            # Landing page única, mobile-first
+  api/rsvp/route.ts   # POST /api/rsvp — validação + Postgres (Neon) ou mock em arquivo
 components/
-  HeroSection.tsx     # Hero cinematográfico com céu, nuvens e avião
-  FlyingPlane.tsx     # Biplano animado cruzando o hero (Framer Motion)
-  CloudBackground.tsx # Nuvens com deriva lenta (CSS)
+  TopBar.tsx          # Cabeçalho minimalista "Convite de embarque"
+  HeroSection.tsx     # Cartão do pôster (arte real do convite) + CTA flutuante
+  InviteTicket.tsx     # Bilhete: mensagem, detalhes do evento, etiqueta do tema
   Countdown.tsx       # Contagem regressiva até a decolagem
-  EventDetails.tsx    # Cartão de embarque com datas, horário e local
-  MessageSection.tsx  # Mensagem afetiva da família
-  RSVPForm.tsx        # Formulário com validação e mensagem de sucesso
-  LocationSection.tsx # Endereço + botão "Abrir localização"
+  RSVPForm.tsx        # Formulário com validação, envio real e mensagem de sucesso
   Footer.tsx
-  icons.tsx           # Ícones SVG (avião, estrela com asas, ticket, etc.)
 lib/
   event.ts            # Dados do evento centralizados
-  supabase.ts         # Cliente Supabase opcional
+  db.ts               # Pool Postgres (Neon) opcional
+public/
+  gael.jpg            # Arte do convite usada no hero
 ```
 
 ## ✏️ Personalizando
 
 - **Datas, horário, endereço**: edite [`lib/event.ts`](lib/event.ts) — tudo
   parte dali, inclusive o contador regressivo e o link do mapa.
-- **Cores**: a paleta (marinho, dourado, creme, couro) está no bloco `@theme`
+- **Cores**: a paleta (marinho, dourado, creme) está no bloco `@theme`
   de [`app/globals.css`](app/globals.css).
 - **Textos**: cada seção tem seu componente em [`components/`](components/).
 
@@ -130,5 +125,4 @@ lib/
 - Labels e mensagens de erro associadas aos campos (`aria-describedby`, `role="alert"`).
 - Animações desativadas para quem usa `prefers-reduced-motion`.
 - Fontes servidas via `next/font` (sem layout shift, sem request externo em runtime).
-- Elementos decorativos marcados com `aria-hidden`.
 - Metadata completa para compartilhamento no WhatsApp (Open Graph).
