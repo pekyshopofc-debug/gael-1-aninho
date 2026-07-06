@@ -163,14 +163,18 @@ a, button {
 .ticket-head::after {
   content: "✧";
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 16px;
   color: var(--color-gold-400);
   font-size: 20px;
   opacity: 0.9;
 }
-.ticket-head::before { left: 24px; }
-.ticket-head::after { right: 24px; }
+.ticket-head::before { left: 20px; }
+.ticket-head::after { right: 20px; }
+
+.ticket-head.no-sparkle::before,
+.ticket-head.no-sparkle::after {
+  content: none;
+}
 
 /* ————— Cartão do bilhete: bem claro e alegre ————— */
 .ticket-section {
