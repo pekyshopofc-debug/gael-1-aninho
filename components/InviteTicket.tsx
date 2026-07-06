@@ -45,7 +45,7 @@ export default function InviteTicket() {
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className="ticket-section mt-8 backdrop-blur-xl bg-white/5 border border-white/10"
+      className="ticket-section mt-8"
     >
       <div className="ticket-head px-6 py-5 text-center text-white border-b border-white/10">
         <span className="font-script block text-3xl text-gold-200 [text-shadow:0_2px_8px_rgba(255,186,66,0.4)] sm:text-4xl">
@@ -59,9 +59,13 @@ export default function InviteTicket() {
         </strong>
       </div>
 
-      <div className="mx-auto -mt-px w-[min(86%,360px)] rounded-b-3xl border-x border-b border-white/20 bg-gradient-to-b from-gold-400 to-gold-600 py-3 text-center text-[13px] font-black tracking-[0.2em] text-navy-950 uppercase shadow-[0_12px_24px_rgba(194,125,29,0.3)]">
-        Meu 1º aninho!
-      </div>
+      <motion.div
+        animate={{ rotate: [-1.5, 1.5, -1.5] }}
+        transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+        className="mx-auto -mt-px w-[min(86%,360px)] rounded-b-3xl border-x border-b border-white/40 bg-gradient-to-b from-gold-400 to-gold-600 py-3 text-center text-[13px] font-black tracking-[0.2em] text-navy-950 uppercase shadow-[0_12px_24px_rgba(194,125,29,0.3)]"
+      >
+        🎉 Meu 1º aninho! 🎉
+      </motion.div>
 
       <div className="px-5 pt-8 pb-6 sm:px-6">
         <p className="font-script text-center text-2xl leading-relaxed text-navy-800 sm:text-3xl drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">

@@ -36,15 +36,22 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-navy-900 px-4">
+    <div
+      className="flex min-h-screen items-center justify-center px-4"
+      style={{
+        background:
+          "linear-gradient(180deg, #2f8ee0 0%, #56b3ea 30%, #8dd2f0 55%, #fff3d6 100%)",
+      }}
+    >
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl"
+        className="ticket-section w-full max-w-sm p-7 text-center"
       >
-        <h1 className="font-slab text-center text-2xl text-gold-300">
+        <span className="text-4xl">🎈</span>
+        <h1 className="font-slab mt-2 text-2xl text-navy-900">
           Painel de confirmados
         </h1>
-        <p className="mt-1 text-center text-sm text-cream-100/70">
+        <p className="mt-1 text-sm text-navy-900/60">
           Digite a senha para ver a lista.
         </p>
 
@@ -54,11 +61,11 @@ export default function AdminLogin() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Senha"
-          className="mt-5 w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-center text-cream-100 placeholder:text-cream-100/40 focus:border-gold-400 focus:ring-4 focus:ring-gold-400/25 focus:outline-none"
+          className="modern-input mt-5 w-full rounded-2xl px-4 py-3 text-center font-bold text-navy-900 placeholder:font-normal placeholder:text-navy-900/40"
         />
 
         {error && (
-          <p role="alert" className="mt-3 text-center text-sm font-semibold text-red-400">
+          <p role="alert" className="mt-3 text-sm font-bold text-red-500">
             {error}
           </p>
         )}
@@ -66,9 +73,9 @@ export default function AdminLogin() {
         <button
           type="submit"
           disabled={loading || !password}
-          className="mt-5 w-full rounded-full bg-[linear-gradient(135deg,#ffd67a,#d99625)] py-3 font-black text-navy-900 shadow-gold transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-5 w-full rounded-full bg-[linear-gradient(135deg,#ffd670,#e2a220)] py-3 font-black text-navy-900 shadow-gold transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {loading ? "Entrando…" : "Entrar"}
+          {loading ? "Entrando…" : "Entrar 🎉"}
         </button>
       </form>
     </div>

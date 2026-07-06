@@ -13,7 +13,7 @@ export default function AdminLogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="rounded-full border border-white/20 px-4 py-2 text-sm font-bold text-cream-100/80 transition-colors hover:bg-white/10"
+      className="rounded-full border-2 border-navy-900/15 px-4 py-2 text-sm font-bold text-navy-900/70 transition-colors hover:bg-navy-900/5"
     >
       Sair
     </button>

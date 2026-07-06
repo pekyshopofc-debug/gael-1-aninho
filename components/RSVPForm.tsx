@@ -107,7 +107,7 @@ export default function RSVPForm() {
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className="ticket-section mt-8 scroll-mt-8 backdrop-blur-xl bg-white/5 border border-white/10"
+      className="ticket-section mt-8 scroll-mt-8"
     >
       <div className="ticket-head px-6 py-5 text-center text-white border-b border-white/10">
         <span className="font-script block text-3xl text-gold-200 [text-shadow:0_2px_8px_rgba(255,186,66,0.4)] sm:text-4xl">
@@ -130,7 +130,7 @@ export default function RSVPForm() {
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="rounded-3xl bg-white/60 p-6 text-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.9)] border border-white/80"
+              className="rounded-3xl bg-green-500/10 p-6 text-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.9)] border border-green-500/30"
               role="status"
             >
               <span className="text-4xl mb-3 block">✅</span>
@@ -288,7 +288,7 @@ export default function RSVPForm() {
                   href={EVENT.local.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[60px] items-center justify-center gap-2 rounded-2xl bg-white/10 backdrop-blur-md text-sm font-black tracking-widest text-white uppercase border border-white/20 hover:bg-white/20 transition-colors shadow-lg"
+                  className="flex min-h-[60px] items-center justify-center gap-2 rounded-2xl bg-navy-800 text-sm font-black tracking-widest text-white uppercase border border-navy-900/30 hover:bg-navy-900 transition-colors shadow-lg"
                 >
                   📍 Abrir localização
                 </motion.a>

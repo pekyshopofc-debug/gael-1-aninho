@@ -56,7 +56,7 @@ export default function Countdown() {
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className="ticket-section mt-8 backdrop-blur-xl bg-white/5 border border-white/10"
+      className="ticket-section mt-8"
     >
       <div className="px-5 py-8 sm:px-6">
         <h2
@@ -69,7 +69,7 @@ export default function Countdown() {
         {timeLeft === "pending" ? (
           <div className="mt-6 h-[88px]" aria-hidden="true" />
         ) : timeLeft === null ? (
-          <p className="mt-6 text-center text-lg font-black text-navy-900 bg-white/40 p-4 rounded-2xl border border-white/60">
+          <p className="mt-6 text-center text-lg font-black text-navy-900 bg-gold-200/60 p-4 rounded-2xl border border-gold-300">
             É hoje! A grande aventura do {EVENT.apelido} já começou! 🎉
           </p>
         ) : (
