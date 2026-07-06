@@ -27,8 +27,8 @@ export default function HeroSection() {
         />
       </motion.section>
 
-      {/* Modern Glowing CTA */}
-      <div className="sticky bottom-4 z-30 mx-3 -mt-[3.5rem] grid gap-2 sm:mx-4">
+      {/* CTA de confirmação, logo abaixo do pôster (sem sobrepor a arte) */}
+      <div className="sticky bottom-4 z-30 mx-3 mt-4 grid gap-2 sm:mx-4">
         <motion.a
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
