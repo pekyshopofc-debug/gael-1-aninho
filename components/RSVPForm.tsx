@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EVENT } from "@/lib/event";
+import { unlockAudio, playTakeoffSound } from "@/lib/airplaneSound";
 
 interface FormState {
   nome: string;
@@ -71,6 +72,10 @@ export default function RSVPForm() {
     e.preventDefault();
     if (!validate()) return;
 
+    // Precisa ser síncrono aqui (dentro do gesto de clique) pra não ser
+    // bloqueado pela política de autoplay do navegador.
+    unlockAudio();
+
     setStatus("sending");
     setServerError("");
 
@@ -93,6 +98,7 @@ export default function RSVPForm() {
       }
 
       setStatus("success");
+      playTakeoffSound();
     } catch (err) {
       setStatus("error");
       setServerError(err instanceof Error ? err.message : "Erro inesperado. Tente novamente.");

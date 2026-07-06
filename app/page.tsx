@@ -4,7 +4,6 @@ import HeroSection from "@/components/HeroSection";
 import Countdown from "@/components/Countdown";
 import RSVPForm from "@/components/RSVPForm";
 import Footer from "@/components/Footer";
-import SoundToggle from "@/components/SoundToggle";
 
 export default function Home() {
   return (
@@ -17,7 +16,6 @@ export default function Home() {
         <RSVPForm />
         <Footer />
       </div>
-      <SoundToggle />
     </main>
   );
 }
