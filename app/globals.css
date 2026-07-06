@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta Aviador — 2026 Edition: Deeper, richer tones */
+  --color-navy-950: #020813;
+  --color-navy-900: #041128;
+  --color-navy-800: #061c42;
+  --color-navy-700: #092659;
+  --color-blue-600: #0d3880;
+
+  /* Glowing gold tones */
+  --color-gold-600: #9e6414;
+  --color-gold-500: #c27d1d;
+  --color-gold-400: #ffba42;
+  --color-gold-300: #ffcf75;
+  --color-gold-200: #ffeaa1;
+
+  --color-cream-100: #fff6de;
+  --color-cream-50: #fffbfa;
+
+  --color-brown-600: #6b3f1e;
+  --color-red-500: #c23b1f;
+  --color-ink: #051636;
+
+  --font-slab: var(--font-slab), "Roboto Slab", Georgia, serif;
+  --font-script: var(--font-script), "Great Vibes", cursive;
+  --font-body: var(--font-body), "Inter", "Segoe UI", sans-serif;
+
+  /* Modern 2026 Diffuse Shadows */
+  --shadow-card: 0 16px 40px -4px rgba(4, 17, 40, 0.4), 0 8px 16px -4px rgba(4, 17, 40, 0.3);
+  --shadow-deep: 0 30px 60px -12px rgba(0, 0, 0, 0.6), 0 18px 36px -18px rgba(0, 0, 0, 0.5);
+  --shadow-gold: 0 0 24px rgba(255, 186, 66, 0.4), 0 8px 24px -4px rgba(255, 186, 66, 0.3);
+  --shadow-glow: 0 0 40px rgba(13, 56, 128, 0.6), 0 0 20px rgba(255, 186, 66, 0.2);
+
+  --animate-stars: stars 24s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(100px); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+html {
+  background: #020813;
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, rgba(13, 56, 128, 0.3) 0%, transparent 60%),
+    radial-gradient(circle at bottom left, rgba(194, 125, 29, 0.15) 0%, transparent 40%),
+    linear-gradient(180deg, #020813 0%, #041128 40%, #020813 100%);
+  color: var(--color-cream-50);
+  font-family: var(--font-body);
+}
+
+/* 2026 Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--shadow-card);
+}
+
+.glass-card-light {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 246, 222, 0.75));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.25), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+/* Atmospheric Starfield */
+.starfield::before {
+  content: "";
+  position: fixed;
+  inset: -100px; /* Allow movement without cutting off */
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 40% 15%, rgba(255, 255, 255, 0.7) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 85% 35%, rgba(255, 255, 255, 0.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 75% 80%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 25% 65%, rgba(255, 207, 117, 0.5) 0 2px, transparent 4px);
+  background-size: 500px 500px;
+  animation: stars 24s linear infinite;
+}
+
+/* Modern Poster Card */
+.poster-card {
+  position: relative;
+  border-radius: 32px;
+  background: #000;
+  box-shadow: var(--shadow-glow), var(--shadow-deep);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 207, 117, 0.3);
+}
+
+.poster-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), inset 0 24px 48px -12px rgba(255, 255, 255, 0.2);
+  z-index: 3;
+}
+
+/* Sleek Ticket Section */
+.ticket-head {
+  background: linear-gradient(135deg, rgba(13, 56, 128, 0.8), rgba(4, 17, 40, 0.9));
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.ticket-head::before,
+.ticket-head::after {
+  content: "✧";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gold-400);
+  font-size: 20px;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 8px rgba(255, 186, 66, 0.8));
+}
+.ticket-head::before { left: 24px; }
+.ticket-head::after { right: 24px; }
+
+.ticket-section {
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 251, 250, 0.95);
+  box-shadow: var(--shadow-deep);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Modern Luggage Tag */
+.tag-card {
+  background: linear-gradient(135deg, #a3612d, #5e3215);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.tag-card::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: #041128;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.tag-inner {
+  border: 1px solid rgba(255, 234, 161, 0.4);
+  background: linear-gradient(180deg, #fff9eb, #fff1d1);
+  box-shadow: inset 0 0 20px rgba(194, 125, 29, 0.1);
+  margin-top: 16px;
+}
+
+/* Glowing Input Fields */
+.modern-input {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(13, 56, 128, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+.modern-input:focus {
+  background: #ffffff;
+  border-color: var(--color-gold-400);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 186, 66, 0.2), inset 0 1px 2px rgba(0,0,0,0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
