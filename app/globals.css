@@ -82,6 +82,8 @@
 html {
   scroll-behavior: smooth;
   background: #4ea8e0;
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -90,6 +92,13 @@ body {
     linear-gradient(180deg, #2f8ee0 0%, #56b3ea 22%, #8dd2f0 42%, #d9f0f7 62%, #fff3d6 82%, #ffe3a0 100%);
   color: var(--color-ink);
   font-family: var(--font-body);
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a, button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 /* ————— Fundo divertido: nuvens, balões, confete e um aviãozinho ————— */

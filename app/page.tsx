@@ -1,7 +1,6 @@
 import FunBackground from "@/components/FunBackground";
 import TopBar from "@/components/TopBar";
 import HeroSection from "@/components/HeroSection";
-import InviteTicket from "@/components/InviteTicket";
 import Countdown from "@/components/Countdown";
 import RSVPForm from "@/components/RSVPForm";
 import Footer from "@/components/Footer";
@@ -13,7 +12,6 @@ export default function Home() {
       <div className="relative z-10">
         <TopBar />
         <HeroSection />
-        <InviteTicket />
         <Countdown />
         <RSVPForm />
         <Footer />

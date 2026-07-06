@@ -26,6 +26,19 @@ export const metadata: Metadata = {
   title: "Aniversário do Gael | Confirme sua presença",
   description:
     "Convite especial para o aniversário de 1 aninho do Gael Alexandre da Silva Oliveira.",
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Gael 1º Aninho",
+  },
   openGraph: {
     title: "Aniversário do Gael | Confirme sua presença",
     description:
@@ -45,6 +58,7 @@ export const viewport: Viewport = {
   themeColor: "#2f8ee0",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
