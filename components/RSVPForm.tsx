@@ -113,7 +113,7 @@ export default function RSVPForm() {
         <span className="font-script block text-3xl text-gold-200 [text-shadow:0_2px_8px_rgba(255,186,66,0.4)] sm:text-4xl">
           Prepare o coração
         </span>
-        <strong className="font-slab block text-[3rem] leading-none tracking-widest text-transparent bg-clip-text bg-gradient-to-b from-gold-300 to-gold-600 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)] sm:text-6xl py-2">
+        <strong className="font-slab block text-[2.1rem] leading-none tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-gold-300 to-gold-600 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)] sm:text-6xl sm:tracking-widest py-2">
           CONFIRMAR
         </strong>
       </div>
