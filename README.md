@@ -71,8 +71,18 @@ create table if not exists rsvps (
 
 O jeito mais simples: acesse **`/admin`** no próprio site (ex.:
 `https://seu-site.vercel.app/admin`) e entre com a senha definida em
-`ADMIN_PASSWORD`. Mostra o total de famílias/adultos/crianças confirmados e a
-lista completa — sem precisar de Vercel, Neon ou qualquer painel técnico.
+`ADMIN_PASSWORD`. Sem precisar de Vercel, Neon ou qualquer painel técnico, o
+painel permite:
+
+- ver o total de famílias/adultos/crianças e a lista completa;
+- **buscar** por nome ou WhatsApp;
+- **editar** qualquer confirmação (nome, quantidades, WhatsApp, observação);
+- **excluir** uma confirmação (com confirmação antes de apagar);
+- **adicionar** alguém manualmente (quem confirmou por WhatsApp, por exemplo).
+
+As ações usam as rotas `POST /api/admin/rsvps`, `PATCH /api/admin/rsvps/:id`
+e `DELETE /api/admin/rsvps/:id`, todas protegidas pelo mesmo cookie de sessão
+do login.
 
 Alternativamente, pelo dashboard do Neon (linkado automaticamente ao projeto
 na Vercel em **Storage → neon-pink-brush**), aba **SQL Editor**:
@@ -108,10 +118,12 @@ app/
   layout.tsx          # Metadata, fontes (Rye, Pacifico, Nunito)
   globals.css         # Tema Tailwind 4 (paleta aviador), cartão do pôster, bilhetes
   page.tsx            # Landing page única, mobile-first
-  api/rsvp/route.ts   # POST /api/rsvp — validação + Postgres (Neon) ou mock em arquivo
-  admin/page.tsx      # Painel /admin protegido por senha, lista os confirmados
+  api/rsvp/route.ts   # POST /api/rsvp — confirmação enviada pelo convite
+  admin/page.tsx      # Painel /admin protegido por senha
   api/admin/login/route.ts   # POST — valida ADMIN_PASSWORD e seta cookie de sessão
   api/admin/logout/route.ts  # POST — limpa o cookie de sessão
+  api/admin/rsvps/route.ts       # POST — adiciona convidado pelo painel
+  api/admin/rsvps/[id]/route.ts  # PATCH/DELETE — edita ou exclui uma confirmação
 components/
   TopBar.tsx          # Cabeçalho minimalista "Convite de embarque"
   HeroSection.tsx     # Cartão do pôster (arte real do convite) + CTA flutuante
@@ -120,11 +132,14 @@ components/
   RSVPForm.tsx        # Formulário com validação, envio real e mensagem de sucesso
   Footer.tsx
   AdminLogin.tsx      # Formulário de senha do painel /admin
+  AdminDashboard.tsx  # Painel: totais, busca, editar/excluir/adicionar confirmados
   AdminLogoutButton.tsx
 lib/
   event.ts            # Dados do evento centralizados
   db.ts               # Pool Postgres (Neon) opcional
-  adminAuth.ts         # Cookie/token de sessão do painel /admin
+  rsvpStore.ts        # Validação + listar/criar/editar/excluir (Postgres ou mock)
+  whatsapp.ts         # Máscara e link wa.me
+  adminAuth.ts        # Cookie/token de sessão do painel /admin
 public/
   gael.jpg            # Arte do convite usada no hero
 ```

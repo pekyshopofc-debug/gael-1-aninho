@@ -5,8 +5,8 @@ let pool: Pool | null = null;
 /**
  * Pool de conexão Postgres (Neon, via integração Vercel Marketplace).
  *
- * Retorna `null` quando `POSTGRES_URL` não está configurada — nesse caso a
- * API salva as confirmações em `data/rsvps.json` (modo mock).
+ * Retorna `null` quando `POSTGRES_URL` não está configurada — nesse caso as
+ * confirmações são salvas em `data/rsvps.json` (modo mock). Ver `lib/rsvpStore.ts`.
  */
 export function getPool(): Pool | null {
   const connectionString = process.env.POSTGRES_URL;
@@ -16,13 +16,4 @@ export function getPool(): Pool | null {
     pool = new Pool({ connectionString });
   }
   return pool;
-}
-
-/** Formato de uma confirmação de presença. */
-export interface Rsvp {
-  nome: string;
-  adultos: number;
-  criancas: number;
-  whatsapp?: string;
-  observacao?: string;
 }

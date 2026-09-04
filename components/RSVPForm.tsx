@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EVENT } from "@/lib/event";
 import { unlockAudio, playTakeoffSound } from "@/lib/airplaneSound";
+import { maskWhatsApp } from "@/lib/whatsapp";
 
 interface FormState {
   nome: string;
@@ -25,14 +26,6 @@ const inputClass =
   "modern-input w-full min-h-[55px] rounded-[16px] px-4 py-3.5 font-bold text-navy-950 placeholder:font-medium placeholder:text-navy-900/40 text-sm";
 
 const labelClass = "text-[11px] font-black tracking-widest text-navy-800 uppercase ml-1 mb-0.5";
-
-/** Máscara simples de WhatsApp brasileiro: (62) 99999-9999. */
-function maskWhatsApp(value: string): string {
-  const digits = value.replace(/\D/g, "").slice(0, 11);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-}
 
 export default function RSVPForm() {
   const [form, setForm] = useState<FormState>(initialForm);
